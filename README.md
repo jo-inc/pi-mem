@@ -105,6 +105,16 @@ An auto-generated "Last 24h" summary is shown on session start and switch:
 - Rebuilt every 15 minutes in the background
 - Also shows open scratchpad items
 
+## Using with Claude Code
+
+pi-mem's memory tools (`memory_write`, `memory_read`, `memory_search`, `scratchpad`) also run in [Claude Code](https://claude.com/claude-code) through a small, dependency-free MCP server that reads and writes the same memory directory as pi. It needs Node 23.6 or newer.
+
+```bash
+claude mcp add --scope user pi-mem -- node /path/to/pi-mem/claude-code/mcp-server.ts
+```
+
+It honours the same `PI_MEMORY_DIR`, `PI_DAILY_DIR`, `PI_TIMEZONE`, `PI_AUTOCOMMIT` and `.pi-mem.json` settings (pass them with `-e NAME=value` if Claude Code doesn't inherit your shell environment). Entries written from Claude Code are stamped `[claude-code]`. Context injection, the dashboard and session ancestry are pi-only.
+
 ## Related
 
 - **[pi-reflect](https://github.com/jo-inc/pi-reflect)** — Self-improving reflection engine for pi. Analyzes recent conversations and iterates on memory, behavioral rules, and identity files. Pairs naturally with pi-mem.
